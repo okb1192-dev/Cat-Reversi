@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>にゃんこリバーシ</title>
-<meta name="claude:search" content="白猫と黒猫のコマで遊ぶ、スマホ向けのリバーシ（オセロ風）ゲーム。マスをタップして猫を置くと、はさんだ猫が「にゃー」と鳴きながら裏返る。CPU対戦（よわい・ふつう・つよい）と二人対戦、待ったに対応。抹茶色の盤とまるい猫の顔のコマで描かれた、かわいいボードゲーム。">
+<meta name="claude:search" content="黒猫・白猫・三毛猫・サバトラの4種類から好きな猫を選んで遊ぶ、スマホ向けのリバーシ（オセロ風）ゲーム。はさんだ猫は、それぞれの鳴き声で「にゃー」と鳴きながら裏返る。CPU対戦（かんたん・つよい）と二人対戦、待ったに対応。抹茶色の盤とまるい猫の顔のコマで描かれた、かわいいボードゲーム。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="にゃんこリバーシ">
@@ -55,6 +55,49 @@ button{font:inherit;color:inherit}
       <path d="M46 65 h8 l-4 4.2 z" fill="#ff8fab" stroke="#ff8fab" stroke-width="1.5" stroke-linejoin="round"/>
       <path d="M50 69 q-3 6 -8.5 3 M50 69 q3 6 8.5 3" fill="none" stroke="#bfb3c8" stroke-width="2" stroke-linecap="round"/>
       <path d="M19 62 L5 58 M19 67 L4 68 M81 62 L95 58 M81 67 L96 68" stroke="#8e8598" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <clipPath id="fclip"><ellipse cx="50" cy="58" rx="40" ry="33"/></clipPath>
+    <symbol id="cat-m" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="93" rx="34" ry="5.5" fill="rgba(40,30,20,.22)"/>
+      <path d="M17 44 L21 7 L47 26 Z" fill="#f0a04b" stroke="#cf8a35" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M83 44 L79 7 L53 26 Z" fill="#2e2934" stroke="#18151c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 34 L26 16 L40 27 Z" fill="#ffd2a0"/><path d="M76 34 L74 16 L60 27 Z" fill="#e78aa6"/>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="#fffdf8"/>
+      <g clip-path="url(#fclip)">
+        <ellipse cx="27" cy="41" rx="22" ry="15" fill="#f0a04b" transform="rotate(-20 27 41)"/>
+        <ellipse cx="81" cy="37" rx="15" ry="14" fill="#2e2934"/>
+        <ellipse cx="86" cy="72" rx="10" ry="9" fill="#f0a04b"/>
+        <ellipse cx="50" cy="38" rx="18" ry="6" fill="#fffdf8" opacity=".25"/>
+      </g>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="none" stroke="#dccbbb" stroke-width="3"/>
+      <ellipse cx="25" cy="69" rx="7" ry="4" fill="#ffb3c4" opacity=".6"/>
+      <ellipse cx="75" cy="69" rx="7" ry="4" fill="#ffb3c4" opacity=".5"/>
+      <ellipse cx="36" cy="57" rx="5" ry="6.5" fill="#3a3340"/><circle cx="38" cy="54" r="1.9" fill="#fff"/>
+      <ellipse cx="64" cy="57" rx="5" ry="6.5" fill="#3a3340"/><circle cx="66" cy="54" r="1.9" fill="#fff"/>
+      <path d="M46 64.5 h8 l-4 4.2 z" fill="#ff8fab" stroke="#ff8fab" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M50 68.5 q-3 6 -8.5 3 M50 68.5 q3 6 8.5 3" fill="none" stroke="#3a3340" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 62 L5 58 M19 67 L4 68 M81 62 L95 58 M81 67 L96 68" stroke="#c7b5a4" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cat-g" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="93" rx="34" ry="5.5" fill="rgba(30,30,40,.25)"/>
+      <path d="M17 44 L21 7 L47 26 Z M83 44 L79 7 L53 26 Z" fill="#a9b2be" stroke="#6b7482" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 34 L26 16 L40 27 Z M76 34 L74 16 L60 27 Z" fill="#f1b0bf"/>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="#a9b2be"/>
+      <ellipse cx="50" cy="40" rx="22" ry="7" fill="#c3cad3" opacity=".6"/>
+      <g clip-path="url(#fclip)" fill="none" stroke="#677081" stroke-width="3.4" stroke-linecap="round">
+        <path d="M42 26 v12 M50 24 v14 M58 26 v12"/>
+        <path d="M8 50 q10 1 17 6 M7 60 q11 0 18 5 M11 71 q10 -1 16 3"/>
+        <path d="M92 50 q-10 1 -17 6 M93 60 q-11 0 -18 5 M89 71 q-10 -1 -16 3"/>
+      </g>
+      <ellipse cx="50" cy="72" rx="17" ry="11" fill="#f3f0ea"/>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="none" stroke="#6b7482" stroke-width="3"/>
+      <ellipse cx="23" cy="68" rx="6" ry="3.6" fill="#f1a9bb" opacity=".5"/>
+      <ellipse cx="77" cy="68" rx="6" ry="3.6" fill="#f1a9bb" opacity=".5"/>
+      <ellipse cx="35" cy="56" rx="6" ry="7.5" fill="#cfe47e"/><ellipse cx="35" cy="56.5" rx="2.2" ry="5.6" fill="#26302a"/><circle cx="37.2" cy="53" r="1.8" fill="#fff"/>
+      <ellipse cx="65" cy="56" rx="6" ry="7.5" fill="#cfe47e"/><ellipse cx="65" cy="56.5" rx="2.2" ry="5.6" fill="#26302a"/><circle cx="67.2" cy="53" r="1.8" fill="#fff"/>
+      <path d="M46 65 h8 l-4 4.2 z" fill="#ff8fab" stroke="#ff8fab" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M50 69 q-3 6 -8.5 3 M50 69 q3 6 8.5 3" fill="none" stroke="#4a4f5c" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 62 L5 58 M19 67 L4 68 M81 62 L95 58 M81 67 L96 68" stroke="#6b7482" stroke-width="1.6" stroke-linecap="round"/>
     </symbol>
     <symbol id="paw" viewBox="0 0 100 100">
       <ellipse cx="50" cy="64" rx="20" ry="17"/><ellipse cx="24" cy="42" rx="8.5" ry="11"/><ellipse cx="40" cy="27" rx="8.5" ry="11"/><ellipse cx="60" cy="27" rx="8.5" ry="11"/><ellipse cx="76" cy="42" rx="8.5" ry="11"/>
@@ -137,7 +180,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-sp
 <style>
 .sheet{position:fixed;inset:0;background:rgba(30,20,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
 .sheet.open{display:flex}
-.panel{width:min(100%,460px);background:var(--card);border-radius:26px;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 20px 50px rgba(0,0,0,.3);animation:up .3s ease-out}
+.panel{width:min(100%,460px);max-height:94svh;overflow-y:auto;background:var(--card);border-radius:26px;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 20px 50px rgba(0,0,0,.3);animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .panel h2{margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.1}
 .grp{margin-bottom:16px}.grp>p{margin:0 0 6px;font-size:13px;color:var(--sub)}
@@ -145,6 +188,9 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-sp
 .opt{min-height:44px;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
 .opt[aria-pressed=true]{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.12);color:var(--pink)}
 .opt svg{width:24px;height:24px}
+.seg.cats .opt{flex-direction:column;gap:2px;min-height:76px;font-size:13px;padding:4px 0}
+.seg.cats .opt svg{width:44px;height:44px}
+.seg.cats .opt[disabled]{opacity:.35}
 .res{text-align:center}
 .res .cats{display:flex;justify-content:center;gap:18px;margin:6px 0 12px}
 .res .cats div{font-size:30px;font-weight:800;display:grid;justify-items:center;font-variant-numeric:tabular-nums}
@@ -156,8 +202,10 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-sp
   <div class="panel">
     <h2 id="setT">ゲームの設定</h2>
     <div class="grp"><p>あそびかた</p><div class="seg" data-k="mode"><button class="opt" data-v="cpu">CPUとたいせん</button><button class="opt" data-v="pvp">ふたりで</button></div></div>
-    <div class="grp" id="gLv"><p>CPUのつよさ</p><div class="seg" data-k="lv"><button class="opt" data-v="1">よわい</button><button class="opt" data-v="2">ふつう</button><button class="opt" data-v="3">つよい</button></div></div>
-    <div class="grp" id="gMe"><p>あなたの猫</p><div class="seg" data-k="me"><button class="opt" data-v="1"><svg><use href="#cat-b"/></svg>黒猫（先手）</button><button class="opt" data-v="2"><svg><use href="#cat-w"/></svg>白猫（後手）</button></div></div>
+    <div class="grp" id="gLv"><p>CPUのつよさ</p><div class="seg" data-k="lv"><button class="opt" data-v="easy">かんたん</button><button class="opt" data-v="hard">つよい</button></div></div>
+    <div class="grp"><p id="pMine">あなたの猫</p><div class="seg cats" data-k="mine"><button class="opt" data-v="b"><svg><use href="#cat-b"/></svg>黒猫</button><button class="opt" data-v="w"><svg><use href="#cat-w"/></svg>白猫</button><button class="opt" data-v="m"><svg><use href="#cat-m"/></svg>三毛猫</button><button class="opt" data-v="g"><svg><use href="#cat-g"/></svg>サバトラ</button></div></div>
+    <div class="grp"><p id="pTheirs">あいての猫</p><div class="seg cats" data-k="theirs"><button class="opt" data-v="b"><svg><use href="#cat-b"/></svg>黒猫</button><button class="opt" data-v="w"><svg><use href="#cat-w"/></svg>白猫</button><button class="opt" data-v="m"><svg><use href="#cat-m"/></svg>三毛猫</button><button class="opt" data-v="g"><svg><use href="#cat-g"/></svg>サバトラ</button></div></div>
+    <div class="grp" id="gMe"><p>先手（さいしょに置く）</p><div class="seg" data-k="me"><button class="opt" data-v="1">あなた</button><button class="opt" data-v="2">あいて</button></div></div>
     <button class="btn main" id="apply" style="width:100%">この設定で始める</button>
     <button class="btn" id="close" style="width:100%;margin-top:10px">とじる</button>
   </div>
@@ -176,9 +224,13 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-sp
 const $=id=>document.getElementById(id);
 const STEPS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 const W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
-const NAME={1:'黒猫',2:'白猫'};
-let cfg={mode:'cpu',lv:'2',me:'1',sound:true};
+const NAME={get 1(){return CATS[cfg.c1]},get 2(){return CATS[cfg.c2]}};
+let cfg={mode:'cpu',lv:'easy',me:'1',c1:'b',c2:'w',sound:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('nyanko-cfg')||'{}'))}catch(e){}
+const CATS={b:'黒猫',w:'白猫',m:'三毛猫',g:'サバトラ'};
+cfg.lv=(cfg.lv==='3'||cfg.lv==='hard')?'hard':'easy';
+if(!CATS[cfg.c1])cfg.c1='b';if(!CATS[cfg.c2])cfg.c2='w';
+if(cfg.c1===cfg.c2)cfg.c2=cfg.c1==='w'?'b':'w';
 const save=()=>{try{localStorage.setItem('nyanko-cfg',JSON.stringify(cfg))}catch(e){}};
 
 let board,turn,hist,busy,last,over,token=0;
@@ -216,16 +268,13 @@ function search(b,p,me,depth,a,z,exact){
   let v=1e9;for(const m of ms){v=Math.min(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));z=Math.min(z,v);if(a>=z)break}return v;
 }
 function cpuPick(){
-  const ms=moves(board,turn),lv=+cfg.lv;
-  if(lv===1){
-    return Math.random()<.7?ms[Math.floor(Math.random()*ms.length)]:ms.reduce((a,m)=>flipsOf(board,m,turn).length>flipsOf(board,a,turn).length?m:a);
-  }
+  const ms=moves(board,turn),hard=cfg.lv==='hard';
   const empty=count(board,0);
-  let depth=lv===2?2:4,exact=false;
-  if(lv===3&&empty<=10){depth=empty;exact=true}
+  let depth=hard?4:2,exact=false;
+  if(hard&&empty<=10){depth=empty;exact=true}
   let best=ms[0],bv=-1e9;
   for(const m of ms){
-    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(lv===2?Math.random()*8:0);
+    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(hard?0:Math.random()*14);
     if(v>bv){bv=v;best=m}
   }
   return best;
@@ -238,24 +287,39 @@ function unlock(){
   if(ac.state==='suspended')ac.resume().catch(()=>{});
   try{const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}catch(e){}
 }
-function meow(color,vol){
+const VOICE={
+  // p:基本の高さ len:長さ(秒) c:高さの動き[時間割合,倍率] vib:[速さ,深さ] f1/f2:口の形(母音)の変化 noise:かすれ gain2:高い響きの量
+  b:{p:.74,len:.62,c:[[0,.92],[.3,1.35],[.7,1.1],[1,.8]],vib:[5,8],f1:[520,900,500],f2:[1500,1200,900],g2:.45,noise:0,detune:0},
+  w:{p:1.34,len:.30,c:[[0,.9],[.25,1.55],[1,1.15]],vib:[10,14],f1:[820,1350,850],f2:[3000,2300,1700],g2:.85,noise:0,detune:0},
+  m:{p:1.06,len:.66,c:[[0,.9],[.2,1.3],[.5,1.08],[.78,.95],[1,.68]],vib:[6.5,26],f1:[700,1100,280],f2:[2300,1700,850],g2:.6,noise:0,detune:0},
+  g:{p:.9,len:.58,c:[[0,1],[.4,1.32],[.7,1.12],[1,.72]],vib:[4,10],f1:[640,1020,600],f2:[1600,1150,950],g2:.5,noise:.22,detune:28}
+};
+let noiseBuf=null;
+function meow(cat,vol){
   if(!cfg.sound||!ac||ac.state!=='running')return;
-  const t=ac.currentTime+.01,p=(color===2?1.18:0.92)*(0.93+Math.random()*.14),len=.42+Math.random()*.08;
-  const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vol,t+.035);out.gain.setValueAtTime(vol,t+len*.55);out.gain.exponentialRampToValueAtTime(.001,t+len);
+  const v=VOICE[cat]||VOICE.b,t=ac.currentTime+.01,r=.94+Math.random()*.12,base=540*v.p*r,len=v.len*(.94+Math.random()*.12);
+  const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vol,t+.03);out.gain.setValueAtTime(vol,t+len*.5);out.gain.exponentialRampToValueAtTime(.001,t+len);
   out.connect(ac.destination);
-  const f0=ac.createOscillator();f0.type='sawtooth';
-  f0.frequency.setValueAtTime(520*p,t);f0.frequency.exponentialRampToValueAtTime(820*p,t+len*.28);f0.frequency.exponentialRampToValueAtTime(560*p,t+len);
-  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=7;lg.gain.value=14*p;lfo.connect(lg);lg.connect(f0.frequency);
-  // formants: "n-i" -> "a" -> "o"
+  const contour=f=>{f.frequency.setValueAtTime(base*v.c[0][1],t);for(let i=1;i<v.c.length;i++)f.frequency.exponentialRampToValueAtTime(base*v.c[i][1],t+len*v.c[i][0])};
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=v.vib[0];lg.gain.value=v.vib[1];lfo.connect(lg);
   const f1=ac.createBiquadFilter();f1.type='bandpass';f1.Q.value=6;
-  f1.frequency.setValueAtTime(700,t);f1.frequency.linearRampToValueAtTime(1150,t+len*.3);f1.frequency.linearRampToValueAtTime(650,t+len);
+  f1.frequency.setValueAtTime(v.f1[0],t);f1.frequency.linearRampToValueAtTime(v.f1[1],t+len*.3);f1.frequency.linearRampToValueAtTime(v.f1[2],t+len);
   const f2=ac.createBiquadFilter();f2.type='bandpass';f2.Q.value=9;
-  f2.frequency.setValueAtTime(2400,t);f2.frequency.linearRampToValueAtTime(1700,t+len*.35);f2.frequency.linearRampToValueAtTime(1100,t+len);
-  const g2=ac.createGain();g2.gain.value=.55;
-  const sine=ac.createOscillator();sine.type='sine';sine.frequency.setValueAtTime(520*p,t);sine.frequency.exponentialRampToValueAtTime(820*p,t+len*.28);sine.frequency.exponentialRampToValueAtTime(560*p,t+len);
-  const sg=ac.createGain();sg.gain.value=.35;lg.connect(sine.frequency);
-  f0.connect(f1);f0.connect(f2);f1.connect(out);f2.connect(g2);g2.connect(out);sine.connect(sg);sg.connect(out);
-  for(const o of[f0,lfo,sine]){o.start(t);o.stop(t+len+.05)}
+  f2.frequency.setValueAtTime(v.f2[0],t);f2.frequency.linearRampToValueAtTime(v.f2[1],t+len*.35);f2.frequency.linearRampToValueAtTime(v.f2[2],t+len);
+  const g2=ac.createGain();g2.gain.value=v.g2;
+  f1.connect(out);f2.connect(g2);g2.connect(out);
+  const oscs=[lfo];
+  const saw=(det)=>{const o=ac.createOscillator();o.type='sawtooth';o.detune.value=det;contour(o);lg.connect(o.frequency);o.connect(f1);o.connect(f2);oscs.push(o)};
+  saw(0);if(v.detune)saw(v.detune);
+  const sn=ac.createOscillator();sn.type='sine';contour(sn);lg.connect(sn.frequency);
+  const sg=ac.createGain();sg.gain.value=.35;sn.connect(sg);sg.connect(out);oscs.push(sn);
+  if(v.noise){
+    if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    const ns=ac.createBufferSource();ns.buffer=noiseBuf;ns.loop=true;
+    const nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=1700;nf.Q.value=.8;
+    const ng=ac.createGain();ng.gain.value=v.noise;ns.connect(nf);nf.connect(ng);ng.connect(out);ns.start(t);ns.stop(t+len+.05);
+  }
+  for(const o of oscs){o.start(t);o.stop(t+len+.05)}
 }
 function plink(){
   if(!cfg.sound||!ac||ac.state!=='running')return;
@@ -270,24 +334,26 @@ for(let i=0;i<64;i++){
   const b=document.createElement('button');b.className='cell'+([18,21,42,45].includes(i)?' dot':'');
   b.setAttribute('aria-label',`${(i>>3)+1}行${(i&7)+1}列`);b.onclick=()=>tap(i);bd.appendChild(b);cells.push(b);
 }
-const pieceHTML=(c,cls='')=>`<div class="pc ${cls}"><svg viewBox="0 0 100 100"><use href="#${c===1?'cat-b':'cat-w'}"/></svg></div>`;
+const sym=c=>'#cat-'+cfg['c'+c];
+const pieceHTML=(c,cls='')=>`<div class="pc ${cls}"><svg viewBox="0 0 100 100"><use href="${sym(c)}"/></svg></div>`;
 const human=()=>cfg.mode==='pvp'||turn===+cfg.me;
 function drawAll(){
   const hs=!over&&!busy&&human()?moves(board,turn):[];
   for(let i=0;i<64;i++){
     const el=cells[i],v=board[i];
     el.classList.toggle('last',i===last);
-    if(v){const pc=el.querySelector('.pc use');if(pc&&pc.getAttribute('href')===(v===1?'#cat-b':'#cat-w'))continue;el.innerHTML=pieceHTML(v)}
+    if(v){const pc=el.querySelector('.pc use');if(pc&&pc.getAttribute('href')===sym(v))continue;el.innerHTML=pieceHTML(v)}
     else el.innerHTML=hs.includes(i)?'<svg class="hint" viewBox="0 0 100 100"><use href="#paw"/></svg>':'';
   }
   drawInfo();
 }
 function drawInfo(){
+  $('scB').querySelector('use').setAttribute('href',sym(1));$('scW').querySelector('use').setAttribute('href',sym(2));
   $('nB').textContent=count(board,1);$('nW').textContent=count(board,2);
   $('scB').classList.toggle('on',!over&&turn===1);$('scW').classList.toggle('on',!over&&turn===2);
-  if(cfg.mode==='pvp'){$('lbB').textContent='黒猫';$('lbW').textContent='白猫'}
+  if(cfg.mode==='pvp'){$('lbB').textContent=NAME[1];$('lbW').textContent=NAME[2]}
   else{$('lbB').textContent=cfg.me==='1'?'あなた':'CPU';$('lbW').textContent=cfg.me==='2'?'あなた':'CPU'}
-  const lvN={1:'よわい',2:'ふつう',3:'つよい'}[cfg.lv];
+  const lvN={easy:'かんたん',hard:'つよい'}[cfg.lv];
   $('sub').textContent=cfg.mode==='pvp'?'ふたりでたいせん':`CPU（${lvN}）とたいせん`;
   $('msg').innerHTML=over?'<b>おしまい</b>':(!human()?`<b>CPU</b>かんがえ中…`:`<b>${NAME[turn]}</b>のばん`);
   $('undo').disabled=!hist.length||busy;
@@ -320,8 +386,8 @@ function play(i){
     if(my!==token)return;
     const pc=cells[k].querySelector('.pc');if(!pc)return;
     pc.classList.remove('flip');void pc.offsetWidth;pc.classList.add('flip');
-    if(n<8||n%2===0)meow(p,vol);
-    setTimeout(()=>{if(my===token)pc.querySelector('use').setAttribute('href',p===1?'#cat-b':'#cat-w')},165);
+    if(n<8||n%2===0)meow(cfg['c'+p],vol);
+    setTimeout(()=>{if(my===token)pc.querySelector('use').setAttribute('href',sym(p))},165);
   },230+n*150));
   setTimeout(()=>{if(my!==token)return;busy=false;nextTurn()},230+f.length*150+300);
 }
@@ -345,8 +411,8 @@ function finish(){
   if(b===w)t='ひきわけ！なかよし';
   else{const win=b>w?1:2;t=cfg.mode==='pvp'?`${NAME[win]}の勝ち！`:(win===+cfg.me?'あなたの勝ち！':'CPUの勝ち…')}
   $('endT').textContent=t;
-  $('endC').innerHTML=`<div class="${b>w?'win':''}"><svg><use href="#cat-b"/></svg>${b}</div><div class="${w>b?'win':''}"><svg><use href="#cat-w"/></svg>${w}</div>`;
-  setTimeout(()=>{$('endS').classList.add('open');if(b!==w)meow(b>w?1:2,.32)},600);
+  $('endC').innerHTML=`<div class="${b>w?'win':''}"><svg><use href="${sym(1)}"/></svg>${b}</div><div class="${w>b?'win':''}"><svg><use href="${sym(2)}"/></svg>${w}</div>`;
+  setTimeout(()=>{$('endS').classList.add('open');if(b!==w)meow(cfg['c'+(b>w?1:2)],.32)},600);
 }
 function undo(){
   if(busy||!hist.length)return;
@@ -359,16 +425,28 @@ function undo(){
 
 /* ---------- settings ---------- */
 let draft;
+const others=k=>Object.keys(CATS).filter(c=>c!==k);
 function syncSeg(){
+  const cpu=draft.mode==='cpu';
   document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(draft[s.dataset.k]===o.dataset.v))));
-  $('gLv').style.display=$('gMe').style.display=draft.mode==='cpu'?'':'none';
+  $('gLv').style.display=$('gMe').style.display=cpu?'':'none';
+  $('pMine').textContent=cpu?'あなたの猫':'先手の猫';$('pTheirs').textContent=cpu?'あいての猫':'後手の猫';
 }
-document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const o=e.target.closest('.opt');if(!o)return;draft[s.dataset.k]=o.dataset.v;syncSeg()});
-$('cfg').onclick=()=>{draft={...cfg};syncSeg();$('setS').classList.add('open')};
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{
+  const o=e.target.closest('.opt');if(!o)return;const k=s.dataset.k;draft[k]=o.dataset.v;
+  if(draft.mine===draft.theirs){if(k==='mine')draft.theirs=others(draft.mine)[0];else if(k==='theirs')draft.mine=others(draft.theirs)[0]}
+  syncSeg();
+});
+$('cfg').onclick=()=>{draft={...cfg,mine:cfg['c'+cfg.me],theirs:cfg['c'+(3-cfg.me)]};syncSeg();$('setS').classList.add('open')};
 $('close').onclick=()=>$('setS').classList.remove('open');
-$('apply').onclick=()=>{cfg={...draft};save();$('setS').classList.remove('open');newGame()};
+$('apply').onclick=()=>{
+  const me=draft.mode==='pvp'?'1':draft.me;
+  cfg={...cfg,mode:draft.mode,lv:draft.lv,me};
+  cfg['c'+me]=draft.mine;cfg['c'+(3-me)]=draft.theirs;
+  save();$('setS').classList.remove('open');newGame();
+};
 $('setS').onclick=e=>{if(e.target.id==='setS')$('setS').classList.remove('open')};
-$('snd').onclick=()=>{cfg.sound=!cfg.sound;save();drawInfo();if(cfg.sound){unlock();setTimeout(()=>meow(2,.3),60)}};
+$('snd').onclick=()=>{cfg.sound=!cfg.sound;save();drawInfo();if(cfg.sound){unlock();setTimeout(()=>meow(cfg['c'+cfg.me],.3),60)}};
 $('newg').onclick=newGame;$('undo').onclick=undo;
 $('again').onclick=newGame;$('endClose').onclick=()=>$('endS').classList.remove('open');
 
