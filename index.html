@@ -202,7 +202,7 @@ h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-sp
   <div class="panel">
     <h2 id="setT">ゲームの設定</h2>
     <div class="grp"><p>あそびかた</p><div class="seg" data-k="mode"><button class="opt" data-v="cpu">CPUとたいせん</button><button class="opt" data-v="pvp">ふたりで</button></div></div>
-    <div class="grp" id="gLv"><p>CPUのつよさ</p><div class="seg" data-k="lv"><button class="opt" data-v="easy">かんたん</button><button class="opt" data-v="hard">つよい</button></div></div>
+    <div class="grp" id="gLv"><p>CPUのつよさ</p><div class="seg" data-k="lv"><button class="opt" data-v="1">よわい</button><button class="opt" data-v="2">ふつう</button><button class="opt" data-v="3">つよい</button></div></div>
     <div class="grp"><p id="pMine">あなたの猫</p><div class="seg cats" data-k="mine"><button class="opt" data-v="b"><svg><use href="#cat-b"/></svg>黒猫</button><button class="opt" data-v="w"><svg><use href="#cat-w"/></svg>白猫</button><button class="opt" data-v="m"><svg><use href="#cat-m"/></svg>三毛猫</button><button class="opt" data-v="g"><svg><use href="#cat-g"/></svg>サバトラ</button></div></div>
     <div class="grp"><p id="pTheirs">あいての猫</p><div class="seg cats" data-k="theirs"><button class="opt" data-v="b"><svg><use href="#cat-b"/></svg>黒猫</button><button class="opt" data-v="w"><svg><use href="#cat-w"/></svg>白猫</button><button class="opt" data-v="m"><svg><use href="#cat-m"/></svg>三毛猫</button><button class="opt" data-v="g"><svg><use href="#cat-g"/></svg>サバトラ</button></div></div>
     <div class="grp" id="gMe"><p>先手（さいしょに置く）</p><div class="seg" data-k="me"><button class="opt" data-v="1">あなた</button><button class="opt" data-v="2">あいて</button></div></div>
@@ -225,10 +225,10 @@ const $=id=>document.getElementById(id);
 const STEPS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 const W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
 const NAME={get 1(){return CATS[cfg.c1]},get 2(){return CATS[cfg.c2]}};
-let cfg={mode:'cpu',lv:'easy',me:'1',c1:'b',c2:'w',sound:true};
+let cfg={mode:'cpu',lv:'2',me:'1',c1:'b',c2:'w',sound:true};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('nyanko-cfg')||'{}'))}catch(e){}
 const CATS={b:'黒猫',w:'白猫',m:'三毛猫',g:'サバトラ'};
-cfg.lv=(cfg.lv==='3'||cfg.lv==='hard')?'hard':'easy';
+cfg.lv=({easy:'2',hard:'3'})[cfg.lv]||(['1','2','3'].includes(cfg.lv)?cfg.lv:'2');
 if(!CATS[cfg.c1])cfg.c1='b';if(!CATS[cfg.c2])cfg.c2='w';
 if(cfg.c1===cfg.c2)cfg.c2=cfg.c1==='w'?'b':'w';
 const save=()=>{try{localStorage.setItem('nyanko-cfg',JSON.stringify(cfg))}catch(e){}};
@@ -268,13 +268,16 @@ function search(b,p,me,depth,a,z,exact){
   let v=1e9;for(const m of ms){v=Math.min(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));z=Math.min(z,v);if(a>=z)break}return v;
 }
 function cpuPick(){
-  const ms=moves(board,turn),hard=cfg.lv==='hard';
+  const ms=moves(board,turn),lv=+cfg.lv;
+  if(lv===1){
+    return Math.random()<.7?ms[Math.floor(Math.random()*ms.length)]:ms.reduce((a,m)=>flipsOf(board,m,turn).length>flipsOf(board,a,turn).length?m:a);
+  }
   const empty=count(board,0);
-  let depth=hard?4:2,exact=false;
-  if(hard&&empty<=10){depth=empty;exact=true}
+  let depth=lv===2?2:4,exact=false;
+  if(lv===3&&empty<=10){depth=empty;exact=true}
   let best=ms[0],bv=-1e9;
   for(const m of ms){
-    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(hard?0:Math.random()*14);
+    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(lv===2?Math.random()*8:0);
     if(v>bv){bv=v;best=m}
   }
   return best;
@@ -353,7 +356,7 @@ function drawInfo(){
   $('scB').classList.toggle('on',!over&&turn===1);$('scW').classList.toggle('on',!over&&turn===2);
   if(cfg.mode==='pvp'){$('lbB').textContent=NAME[1];$('lbW').textContent=NAME[2]}
   else{$('lbB').textContent=cfg.me==='1'?'あなた':'CPU';$('lbW').textContent=cfg.me==='2'?'あなた':'CPU'}
-  const lvN={easy:'かんたん',hard:'つよい'}[cfg.lv];
+  const lvN={1:'よわい',2:'ふつう',3:'つよい'}[cfg.lv];
   $('sub').textContent=cfg.mode==='pvp'?'ふたりでたいせん':`CPU（${lvN}）とたいせん`;
   $('msg').innerHTML=over?'<b>おしまい</b>':(!human()?`<b>CPU</b>かんがえ中…`:`<b>${NAME[turn]}</b>のばん`);
   $('undo').disabled=!hist.length||busy;
