@@ -267,17 +267,20 @@ function search(b,p,me,depth,a,z,exact){
   if(p===me){let v=-1e9;for(const m of ms){v=Math.max(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));a=Math.max(a,v);if(a>=z)break}return v}
   let v=1e9;for(const m of ms){v=Math.min(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));z=Math.min(z,v);if(a>=z)break}return v;
 }
+/* 強さの調整: よわい=ほぼランダム / ふつう=ときどき悪手 / つよい=悪手は少なめ（先読みはしない） */
+const LEVEL={1:{rnd:.9,noise:0},2:{rnd:.6,noise:30},3:{rnd:.15,noise:12}};
 function cpuPick(){
-  const ms=moves(board,turn),lv=+cfg.lv;
-  if(lv===1){
-    return Math.random()<.7?ms[Math.floor(Math.random()*ms.length)]:ms.reduce((a,m)=>flipsOf(board,m,turn).length>flipsOf(board,a,turn).length?m:a);
+  const ms=moves(board,turn),lv=+cfg.lv,L=LEVEL[lv]||LEVEL[2];
+  if(Math.random()<L.rnd){
+    if(lv===1&&Math.random()<.1){ // よわい: たまに「いちばん多く取れる手」
+      const mx=Math.max(...ms.map(m=>flipsOf(board,m,turn).length)),top=ms.filter(m=>flipsOf(board,m,turn).length===mx);
+      return top[Math.floor(Math.random()*top.length)];
+    }
+    return ms[Math.floor(Math.random()*ms.length)];
   }
-  const empty=count(board,0);
-  let depth=lv===2?2:4,exact=false;
-  if(lv===3&&empty<=10){depth=empty;exact=true}
   let best=ms[0],bv=-1e9;
   for(const m of ms){
-    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(lv===2?Math.random()*8:0);
+    const v=evalB(applyMove(board,m,turn),turn)+Math.random()*L.noise;
     if(v>bv){bv=v;best=m}
   }
   return best;
