@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>にゃんこリバーシ</title>
+<meta name="claude:search" content="白猫と黒猫のコマで遊ぶ、スマホ向けのリバーシ（オセロ風）ゲーム。マスをタップして猫を置くと、はさんだ猫が「にゃー」と鳴きながら裏返る。CPU対戦（よわい・ふつう・つよい）と二人対戦、待ったに対応。抹茶色の盤とまるい猫の顔のコマで描かれた、かわいいボードゲーム。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="にゃんこリバーシ">
+<meta name="theme-color" content="#fdf0e4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、ころころ楽しい。子どもっぽすぎない大人のかわいさ
+   IDEA: 猫カフェのちゃぶ台に置かれた、抹茶色フェルトのゲーム盤
+   PICTURE: 盤そのもの。丸顔の白猫・黒猫コマが主役
+   COLOUR and TYPE: ピーチ地、キャラメルの木枠、抹茶の盤、肉球ピンク／M PLUS Rounded 1c
+   LAYOUT: 上にスコア、中央に盤、下に操作。スマホ縦1画面に収める */
+:root{color-scheme:light dark;--bg:light-dark(#fdf0e4,#1f1a24);--ink:light-dark(#4a3a32,#f6ece4);--sub:light-dark(#8a7466,#b8a9b3);--card:light-dark(#fffaf4,#2b2532);--line:light-dark(#efdccb,#3b3344);--pink:#ff7aa2;--frame:light-dark(#c98d5e,#8a5c3c);--felt:light-dark(#a8c98f,#7f9f6c);--grid:light-dark(#8db376,#6a875a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cat-w" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="93" rx="34" ry="5.5" fill="rgba(40,30,20,.22)"/>
+      <path d="M17 44 L21 7 L47 26 Z M83 44 L79 7 L53 26 Z" fill="#fffdf8" stroke="#dccbbb" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 34 L26 16 L40 27 Z M76 34 L74 16 L60 27 Z" fill="#ffbccb"/>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="#fffdf8" stroke="#dccbbb" stroke-width="3"/>
+      <ellipse cx="50" cy="40" rx="22" ry="8" fill="#fff" opacity=".7"/>
+      <ellipse cx="25" cy="69" rx="7" ry="4" fill="#ffb3c4" opacity=".55"/>
+      <ellipse cx="75" cy="69" rx="7" ry="4" fill="#ffb3c4" opacity=".55"/>
+      <ellipse cx="36" cy="57" rx="5" ry="6.5" fill="#3a3340"/><circle cx="38" cy="54" r="1.9" fill="#fff"/>
+      <ellipse cx="64" cy="57" rx="5" ry="6.5" fill="#3a3340"/><circle cx="66" cy="54" r="1.9" fill="#fff"/>
+      <path d="M46 64.5 h8 l-4 4.2 z" fill="#ff8fab" stroke="#ff8fab" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M50 68.5 q-3 6 -8.5 3 M50 68.5 q3 6 8.5 3" fill="none" stroke="#3a3340" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 62 L5 58 M19 67 L4 68 M81 62 L95 58 M81 67 L96 68" stroke="#c7b5a4" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cat-b" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="93" rx="34" ry="5.5" fill="rgba(20,10,20,.28)"/>
+      <path d="M17 44 L21 7 L47 26 Z M83 44 L79 7 L53 26 Z" fill="#2e2934" stroke="#18151c" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 34 L26 16 L40 27 Z M76 34 L74 16 L60 27 Z" fill="#e78aa6"/>
+      <ellipse cx="50" cy="58" rx="40" ry="33" fill="#2e2934" stroke="#18151c" stroke-width="3"/>
+      <ellipse cx="50" cy="38" rx="22" ry="7" fill="#4a4352" opacity=".55"/>
+      <ellipse cx="25" cy="69" rx="7" ry="4" fill="#e78aa6" opacity=".35"/>
+      <ellipse cx="75" cy="69" rx="7" ry="4" fill="#e78aa6" opacity=".35"/>
+      <ellipse cx="36" cy="57" rx="6" ry="7.5" fill="#f4d75e"/><ellipse cx="36" cy="57.5" rx="2.3" ry="5.6" fill="#18151c"/><circle cx="38.3" cy="54" r="1.7" fill="#fff"/>
+      <ellipse cx="64" cy="57" rx="6" ry="7.5" fill="#f4d75e"/><ellipse cx="64" cy="57.5" rx="2.3" ry="5.6" fill="#18151c"/><circle cx="66.3" cy="54" r="1.7" fill="#fff"/>
+      <path d="M46 65 h8 l-4 4.2 z" fill="#ff8fab" stroke="#ff8fab" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M50 69 q-3 6 -8.5 3 M50 69 q3 6 8.5 3" fill="none" stroke="#bfb3c8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 62 L5 58 M19 67 L4 68 M81 62 L95 58 M81 67 L96 68" stroke="#8e8598" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="64" rx="20" ry="17"/><ellipse cx="24" cy="42" rx="8.5" ry="11"/><ellipse cx="40" cy="27" rx="8.5" ry="11"/><ellipse cx="60" cy="27" rx="8.5" ry="11"/><ellipse cx="76" cy="42" rx="8.5" ry="11"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.app{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) max(env(safe-area-inset-right),12px) calc(env(safe-area-inset-bottom) + 14px) max(env(safe-area-inset-left),12px)}
+.top{width:var(--bw);display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.05;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:3px}
+.icon{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;font-size:18px}
+.icon:focus-visible,.btn:focus-visible,.cell:focus-visible,.opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.scores{width:var(--bw);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.sc{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:18px;background:var(--card);border:2px solid var(--line);transition:border-color .2s,transform .2s}
+.sc.on{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 6px 0 -2px color-mix(in srgb,var(--pink) 35%,transparent)}
+.sc svg{width:38px;height:38px;flex:none}
+.sc b{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sc span{font-size:12px;color:var(--sub);display:block;line-height:1.2;white-space:nowrap}
+.sc.r{flex-direction:row-reverse;text-align:right}
+.msg{font-size:13px;color:var(--sub);text-align:center;white-space:nowrap;min-width:5.5em}
+.msg b{display:block;color:var(--ink);font-size:15px}
+</style>
+<div class="app" id="app">
+  <header class="top">
+    <h1>にゃんこリバーシ<small id="sub">CPU（ふつう）とたいせん</small></h1>
+    <div style="display:flex;gap:8px">
+      <button class="icon" id="snd" aria-label="音のオン・オフ">🔔</button>
+      <button class="icon" id="cfg" aria-label="設定">⚙</button>
+    </div>
+  </header>
+
+  <section class="scores" aria-live="polite">
+    <div class="sc" id="scB"><svg><use href="#cat-b"/></svg><div><b id="nB">2</b><span id="lbB">あなた</span></div></div>
+    <div class="msg" id="msg"><b>黒猫</b>のばん</div>
+    <div class="sc r" id="scW"><svg><use href="#cat-w"/></svg><div><b id="nW">2</b><span id="lbW">CPU</span></div></div>
+  </section>
+
+<style>
+:root{--bw:min(94vw,540px)}
+@supports (height:100svh){:root{--bw:min(94vw,540px,max(300px,calc(100svh - 260px)))}}
+.frame{width:var(--bw);padding:calc(var(--bw)*.025);border-radius:calc(var(--bw)*.05);background:linear-gradient(160deg,color-mix(in srgb,var(--frame) 80%,#fff),var(--frame) 45%,color-mix(in srgb,var(--frame) 80%,#000));box-shadow:0 14px 0 -6px color-mix(in srgb,var(--frame) 60%,#000),0 22px 40px -18px rgba(60,30,10,.45)}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;background:var(--grid);border-radius:calc(var(--bw)*.03);overflow:hidden;aspect-ratio:1;border:2px solid var(--grid)}
+.cell{position:relative;border:0;padding:0;margin:0;background:var(--felt);display:grid;place-items:center;cursor:pointer;aspect-ratio:1}
+.cell:nth-child(odd){background:color-mix(in srgb,var(--felt) 94%,#fff)}
+.cell.dot::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--grid);right:-3.5px;bottom:-3.5px;z-index:2}
+.hint{width:42%;height:42%;fill:#fff;opacity:.55;pointer-events:none;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.25;transform:scale(.88)}}
+.pc{width:90%;height:90%;pointer-events:none;transform-origin:50% 60%}
+.pc svg{width:100%;height:100%;display:block;overflow:visible}
+.pc.pop{animation:pop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.2) translateY(-30%);opacity:0}100%{transform:none;opacity:1}}
+.pc.flip{animation:flip .36s ease-in-out}
+@keyframes flip{0%{transform:none}45%{transform:scaleX(.05) translateY(-14%)}55%{transform:scaleX(.05) translateY(-14%)}80%{transform:scaleX(1.08) translateY(-4%)}100%{transform:none}}
+.last::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 0 2.5px var(--pink);opacity:.9}
+.board.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+  <main class="frame"><div class="board" id="board" role="grid" aria-label="リバーシの盤"></div></main>
+
+<style>
+.ctrl{width:var(--bw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{min-height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.main{background:var(--pink);border-color:#e9628c;color:#fff;box-shadow:0 4px 0 #d9547d}
+.btn:disabled{opacity:.45}
+.note{font-size:13px;color:var(--sub);text-align:center;margin:0;max-width:var(--bw)}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.8);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+  <nav class="ctrl">
+    <button class="btn" id="undo">↶ 待った</button>
+    <button class="btn main" id="newg">あたらしく始める</button>
+  </nav>
+  <p class="note">光る肉球のマスにタップで猫を置けます。iPhoneはマナーモードだと鳴き声が聞こえません。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(30,20,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.sheet.open{display:flex}
+.panel{width:min(100%,460px);background:var(--card);border-radius:26px;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);box-shadow:0 20px 50px rgba(0,0,0,.3);animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.panel h2{margin:0 0 14px;font-size:22px;font-weight:800;line-height:1.1}
+.grp{margin-bottom:16px}.grp>p{margin:0 0 6px;font-size:13px;color:var(--sub)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--bg);padding:4px;border-radius:14px}
+.opt{min-height:44px;border:0;border-radius:11px;background:transparent;cursor:pointer;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+.opt[aria-pressed=true]{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.12);color:var(--pink)}
+.opt svg{width:24px;height:24px}
+.res{text-align:center}
+.res .cats{display:flex;justify-content:center;gap:18px;margin:6px 0 12px}
+.res .cats div{font-size:30px;font-weight:800;display:grid;justify-items:center;font-variant-numeric:tabular-nums}
+.res .cats svg{width:64px;height:64px}
+.res .win svg{animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+</style>
+<div class="sheet" id="setS" role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="panel">
+    <h2 id="setT">ゲームの設定</h2>
+    <div class="grp"><p>あそびかた</p><div class="seg" data-k="mode"><button class="opt" data-v="cpu">CPUとたいせん</button><button class="opt" data-v="pvp">ふたりで</button></div></div>
+    <div class="grp" id="gLv"><p>CPUのつよさ</p><div class="seg" data-k="lv"><button class="opt" data-v="1">よわい</button><button class="opt" data-v="2">ふつう</button><button class="opt" data-v="3">つよい</button></div></div>
+    <div class="grp" id="gMe"><p>あなたの猫</p><div class="seg" data-k="me"><button class="opt" data-v="1"><svg><use href="#cat-b"/></svg>黒猫（先手）</button><button class="opt" data-v="2"><svg><use href="#cat-w"/></svg>白猫（後手）</button></div></div>
+    <button class="btn main" id="apply" style="width:100%">この設定で始める</button>
+    <button class="btn" id="close" style="width:100%;margin-top:10px">とじる</button>
+  </div>
+</div>
+<div class="sheet" id="endS" role="dialog" aria-modal="true" aria-labelledby="endT">
+  <div class="panel res">
+    <h2 id="endT">おしまい</h2>
+    <div class="cats" id="endC"></div>
+    <button class="btn main" id="again" style="width:100%">もう一回あそぶ</button>
+    <button class="btn" id="endClose" style="width:100%;margin-top:10px">盤を見る</button>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const STEPS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
+const NAME={1:'黒猫',2:'白猫'};
+let cfg={mode:'cpu',lv:'2',me:'1',sound:true};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('nyanko-cfg')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('nyanko-cfg',JSON.stringify(cfg))}catch(e){}};
+
+let board,turn,hist,busy,last,over,token=0;
+
+/* ---------- rules ---------- */
+function flipsOf(b,i,p){
+  if(b[i])return[];
+  const o=3-p,r=i>>3,c=i&7,out=[];
+  for(const [R,C] of STEPS){
+    let line=[],rr=r,cc=c;
+    while(true){rr+=R;cc+=C;if(rr<0||rr>7||cc<0||cc>7)break;const k=rr*8+cc;if(b[k]===o){line.push(k);continue}if(b[k]===p&&line.length)out.push(...line);break}
+  }
+  return out;
+}
+const moves=(b,p)=>{const m=[];for(let i=0;i<64;i++){if(!b[i]&&flipsOf(b,i,p).length)m.push(i)}return m};
+const count=(b,p)=>b.reduce((s,v)=>s+(v===p),0);
+function applyMove(b,i,p){const f=flipsOf(b,i,p),n=b.slice();n[i]=p;for(const k of f)n[k]=p;return n}
+
+/* ---------- CPU ---------- */
+function evalB(b,p){
+  const o=3-p;let s=0;
+  for(let i=0;i<64;i++){if(b[i]===p)s+=W[i];else if(b[i]===o)s-=W[i]}
+  s+=6*(moves(b,p).length-moves(b,o).length);
+  return s;
+}
+function search(b,p,me,depth,a,z,exact){
+  const ms=moves(b,p);
+  if(depth===0||(!ms.length&&!moves(b,3-p).length)){
+    if(!ms.length&&!moves(b,3-p).length||exact){const d=count(b,me)-count(b,3-me);return d*1000}
+    return evalB(b,me);
+  }
+  if(!ms.length)return search(b,3-p,me,depth,a,z,exact);
+  ms.sort((x,y)=>W[y]-W[x]);
+  if(p===me){let v=-1e9;for(const m of ms){v=Math.max(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));a=Math.max(a,v);if(a>=z)break}return v}
+  let v=1e9;for(const m of ms){v=Math.min(v,search(applyMove(b,m,p),3-p,me,depth-1,a,z,exact));z=Math.min(z,v);if(a>=z)break}return v;
+}
+function cpuPick(){
+  const ms=moves(board,turn),lv=+cfg.lv;
+  if(lv===1){
+    return Math.random()<.7?ms[Math.floor(Math.random()*ms.length)]:ms.reduce((a,m)=>flipsOf(board,m,turn).length>flipsOf(board,a,turn).length?m:a);
+  }
+  const empty=count(board,0);
+  let depth=lv===2?2:4,exact=false;
+  if(lv===3&&empty<=10){depth=empty;exact=true}
+  let best=ms[0],bv=-1e9;
+  for(const m of ms){
+    const v=search(applyMove(board,m,turn),3-turn,turn,depth-1,-1e9,1e9,exact)+(lv===2?Math.random()*8:0);
+    if(v>bv){bv=v;best=m}
+  }
+  return best;
+}
+
+/* ---------- sound: synthesized "nya~" ---------- */
+let ac=null;
+function unlock(){
+  if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+  if(ac.state==='suspended')ac.resume().catch(()=>{});
+  try{const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}catch(e){}
+}
+function meow(color,vol){
+  if(!cfg.sound||!ac||ac.state!=='running')return;
+  const t=ac.currentTime+.01,p=(color===2?1.18:0.92)*(0.93+Math.random()*.14),len=.42+Math.random()*.08;
+  const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vol,t+.035);out.gain.setValueAtTime(vol,t+len*.55);out.gain.exponentialRampToValueAtTime(.001,t+len);
+  out.connect(ac.destination);
+  const f0=ac.createOscillator();f0.type='sawtooth';
+  f0.frequency.setValueAtTime(520*p,t);f0.frequency.exponentialRampToValueAtTime(820*p,t+len*.28);f0.frequency.exponentialRampToValueAtTime(560*p,t+len);
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=7;lg.gain.value=14*p;lfo.connect(lg);lg.connect(f0.frequency);
+  // formants: "n-i" -> "a" -> "o"
+  const f1=ac.createBiquadFilter();f1.type='bandpass';f1.Q.value=6;
+  f1.frequency.setValueAtTime(700,t);f1.frequency.linearRampToValueAtTime(1150,t+len*.3);f1.frequency.linearRampToValueAtTime(650,t+len);
+  const f2=ac.createBiquadFilter();f2.type='bandpass';f2.Q.value=9;
+  f2.frequency.setValueAtTime(2400,t);f2.frequency.linearRampToValueAtTime(1700,t+len*.35);f2.frequency.linearRampToValueAtTime(1100,t+len);
+  const g2=ac.createGain();g2.gain.value=.55;
+  const sine=ac.createOscillator();sine.type='sine';sine.frequency.setValueAtTime(520*p,t);sine.frequency.exponentialRampToValueAtTime(820*p,t+len*.28);sine.frequency.exponentialRampToValueAtTime(560*p,t+len);
+  const sg=ac.createGain();sg.gain.value=.35;lg.connect(sine.frequency);
+  f0.connect(f1);f0.connect(f2);f1.connect(out);f2.connect(g2);g2.connect(out);sine.connect(sg);sg.connect(out);
+  for(const o of[f0,lfo,sine]){o.start(t);o.stop(t+len+.05)}
+}
+function plink(){
+  if(!cfg.sound||!ac||ac.state!=='running')return;
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(500,t+.12);
+  g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.16);
+}
+addEventListener('pointerdown',unlock,{passive:true});addEventListener('touchend',unlock,{passive:true});
+
+/* ---------- view ---------- */
+const bd=$('board'),cells=[];
+for(let i=0;i<64;i++){
+  const b=document.createElement('button');b.className='cell'+([18,21,42,45].includes(i)?' dot':'');
+  b.setAttribute('aria-label',`${(i>>3)+1}行${(i&7)+1}列`);b.onclick=()=>tap(i);bd.appendChild(b);cells.push(b);
+}
+const pieceHTML=(c,cls='')=>`<div class="pc ${cls}"><svg viewBox="0 0 100 100"><use href="#${c===1?'cat-b':'cat-w'}"/></svg></div>`;
+const human=()=>cfg.mode==='pvp'||turn===+cfg.me;
+function drawAll(){
+  const hs=!over&&!busy&&human()?moves(board,turn):[];
+  for(let i=0;i<64;i++){
+    const el=cells[i],v=board[i];
+    el.classList.toggle('last',i===last);
+    if(v){const pc=el.querySelector('.pc use');if(pc&&pc.getAttribute('href')===(v===1?'#cat-b':'#cat-w'))continue;el.innerHTML=pieceHTML(v)}
+    else el.innerHTML=hs.includes(i)?'<svg class="hint" viewBox="0 0 100 100"><use href="#paw"/></svg>':'';
+  }
+  drawInfo();
+}
+function drawInfo(){
+  $('nB').textContent=count(board,1);$('nW').textContent=count(board,2);
+  $('scB').classList.toggle('on',!over&&turn===1);$('scW').classList.toggle('on',!over&&turn===2);
+  if(cfg.mode==='pvp'){$('lbB').textContent='黒猫';$('lbW').textContent='白猫'}
+  else{$('lbB').textContent=cfg.me==='1'?'あなた':'CPU';$('lbW').textContent=cfg.me==='2'?'あなた':'CPU'}
+  const lvN={1:'よわい',2:'ふつう',3:'つよい'}[cfg.lv];
+  $('sub').textContent=cfg.mode==='pvp'?'ふたりでたいせん':`CPU（${lvN}）とたいせん`;
+  $('msg').innerHTML=over?'<b>おしまい</b>':(!human()?`<b>CPU</b>かんがえ中…`:`<b>${NAME[turn]}</b>のばん`);
+  $('undo').disabled=!hist.length||busy;
+  $('snd').textContent=cfg.sound?'🔔':'🔕';
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),1300)}
+
+/* ---------- flow ---------- */
+function newGame(){
+  token++;board=Array(64).fill(0);board[27]=board[36]=2;board[28]=board[35]=1;
+  turn=1;hist=[];busy=false;last=-1;over=false;$('endS').classList.remove('open');
+  for(const c of cells)c.innerHTML='';drawAll();
+  if(!human())setTimeout(cpuTurn,700);
+}
+function tap(i){
+  if(busy||over||!human())return;
+  if(!flipsOf(board,i,turn).length){bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake');return}
+  play(i);
+}
+function play(i){
+  const f=flipsOf(board,i,turn),p=turn,my=token;
+  f.sort((a,b)=>Math.hypot((a>>3)-(i>>3),(a&7)-(i&7))-Math.hypot((b>>3)-(i>>3),(b&7)-(i&7)));
+  hist.push({board:board.slice(),turn,last});
+  board=applyMove(board,i,p);last=i;busy=true;
+  for(const c of cells){const h=c.querySelector('.hint');if(h)h.remove()}
+  cells.forEach((c,k)=>c.classList.toggle('last',k===i));
+  cells[i].innerHTML=pieceHTML(p,'pop');plink();drawInfo();
+  const vol=f.length>4?.22:.3;
+  f.forEach((k,n)=>setTimeout(()=>{
+    if(my!==token)return;
+    const pc=cells[k].querySelector('.pc');if(!pc)return;
+    pc.classList.remove('flip');void pc.offsetWidth;pc.classList.add('flip');
+    if(n<8||n%2===0)meow(p,vol);
+    setTimeout(()=>{if(my===token)pc.querySelector('use').setAttribute('href',p===1?'#cat-b':'#cat-w')},165);
+  },230+n*150));
+  setTimeout(()=>{if(my!==token)return;busy=false;nextTurn()},230+f.length*150+300);
+}
+function nextTurn(){
+  const o=3-turn;
+  if(moves(board,o).length){turn=o}
+  else if(moves(board,turn).length){
+    toast(`${NAME[o]}は置けないのでパス`);
+  }else{turn=o;finish();return}
+  drawAll();
+  if(!human())setTimeout(cpuTurn,550);
+}
+function cpuTurn(){
+  if(over||busy||human())return;
+  const my=token;
+  setTimeout(()=>{if(my!==token)return;const m=cpuPick();if(m!=null)play(m)},30);
+}
+function finish(){
+  over=true;drawAll();
+  const b=count(board,1),w=count(board,2);let t;
+  if(b===w)t='ひきわけ！なかよし';
+  else{const win=b>w?1:2;t=cfg.mode==='pvp'?`${NAME[win]}の勝ち！`:(win===+cfg.me?'あなたの勝ち！':'CPUの勝ち…')}
+  $('endT').textContent=t;
+  $('endC').innerHTML=`<div class="${b>w?'win':''}"><svg><use href="#cat-b"/></svg>${b}</div><div class="${w>b?'win':''}"><svg><use href="#cat-w"/></svg>${w}</div>`;
+  setTimeout(()=>{$('endS').classList.add('open');if(b!==w)meow(b>w?1:2,.32)},600);
+}
+function undo(){
+  if(busy||!hist.length)return;
+  token++;let s;
+  do{s=hist.pop()}while(cfg.mode==='cpu'&&hist.length&&s.turn!==+cfg.me);
+  if(cfg.mode==='cpu'&&s.turn!==+cfg.me){hist.push(s);newGame();return}
+  board=s.board;turn=s.turn;last=s.last;over=false;busy=false;
+  for(const c of cells)c.innerHTML='';drawAll();
+}
+
+/* ---------- settings ---------- */
+let draft;
+function syncSeg(){
+  document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',String(draft[s.dataset.k]===o.dataset.v))));
+  $('gLv').style.display=$('gMe').style.display=draft.mode==='cpu'?'':'none';
+}
+document.querySelectorAll('.seg').forEach(s=>s.onclick=e=>{const o=e.target.closest('.opt');if(!o)return;draft[s.dataset.k]=o.dataset.v;syncSeg()});
+$('cfg').onclick=()=>{draft={...cfg};syncSeg();$('setS').classList.add('open')};
+$('close').onclick=()=>$('setS').classList.remove('open');
+$('apply').onclick=()=>{cfg={...draft};save();$('setS').classList.remove('open');newGame()};
+$('setS').onclick=e=>{if(e.target.id==='setS')$('setS').classList.remove('open')};
+$('snd').onclick=()=>{cfg.sound=!cfg.sound;save();drawInfo();if(cfg.sound){unlock();setTimeout(()=>meow(2,.3),60)}};
+$('newg').onclick=newGame;$('undo').onclick=undo;
+$('again').onclick=newGame;$('endClose').onclick=()=>$('endS').classList.remove('open');
+
+newGame();
+}
+</script>
+</body>
+</html>
